@@ -1,5 +1,8 @@
 import Queue from 'bull';
 
+import { ExpirationCompletePublisher } from '../publishers/expiration-complete.publisher';
+import { channel } from '../../rabbitmq';
+
 interface Payload {
   orderId: string;
 }
@@ -11,5 +14,5 @@ export const expirationQueue = new Queue<Payload>('order:expiration', {
 });
 
 expirationQueue.process(async job => {
-  console.log('I want to publish an expiration.complete event for order id', job.data.orderId);
+  new ExpirationCompletePublisher(channel).publish({ orderId: job.data.orderId });
 });

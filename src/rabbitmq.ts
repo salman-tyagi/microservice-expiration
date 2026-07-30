@@ -15,7 +15,7 @@ export async function connectRabbitMQ() {
       connection = await amqp.connect(process.env.RABBITMQ_URL!);
       channel = await connection.createChannel();
 
-      await channel.assertExchange(Exchanges.Order, 'direct', {
+      await channel.assertExchange(Exchanges.Expiration, 'direct', {
         durable: true,
       });
 
@@ -23,7 +23,7 @@ export async function connectRabbitMQ() {
         durable: true,
       });
 
-      await channel.bindQueue(Queues.ExpirationServiceOrderCreated, Exchanges.Order, RoutingKeys.OrderCreated);
+      await channel.bindQueue(Queues.ExpirationServiceOrderCreated, Exchanges.Expiration, RoutingKeys.OrderCreated);
 
       console.log('RabbitMQ connected');
 

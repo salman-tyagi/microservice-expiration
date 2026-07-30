@@ -11,9 +11,14 @@ export class OrderCreatedSubscriber extends Subscriber<OrderCreatedEvent> {
     // Option: 1 => Publish an event to the delay exchange with configured dead letter
 
     // Options: 2 => Use BullMQ to schedule events after specific interval of time
-    await expirationQueue.add({
-      orderId: data.id,
-    });
+    await expirationQueue.add(
+      {
+        orderId: data.id,
+      },
+      {
+        delay: 10_000,
+      },
+    );
 
     this.channel.ack(msg);
   }
