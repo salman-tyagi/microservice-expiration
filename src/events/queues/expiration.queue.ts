@@ -13,6 +13,6 @@ export const expirationQueue = new Queue<Payload>('order:expiration', {
   },
 });
 
-expirationQueue.process(async job => {
+expirationQueue.process(job => {
   new ExpirationCompletePublisher(channel).publish({ orderId: job.data.orderId });
 });
