@@ -16,7 +16,7 @@ export class OrderCreatedSubscriber extends Subscriber<OrderCreatedEvent> {
         orderId: data.id,
       },
       {
-        delay: 10_000,
+        delay: 60_000,
       },
     );
 
